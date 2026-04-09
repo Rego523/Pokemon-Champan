@@ -8,7 +8,9 @@
         <label for="battle-game-mode">{{ t('battle_game_mode_label') }}</label>
         <select id="battle-game-mode" [value]="selectedMode()" (change)="onModeChange($event)">
           @for (mode of modeOptions; track mode.key) {
-            <option [value]="mode.key">{{ getModeLabel(mode.key) }}</option>
+            <option [value]="mode.key" [selected]="mode.key === selectedMode()">
+              {{ getModeLabel(mode.key) }}
+            </option>
           }
         </select>
       </div>
@@ -108,4 +110,3 @@
     </div>
   </section>
 </main>
-
