@@ -82,11 +82,29 @@
 
 .author-signature__links a:hover,
 .author-signature__links a:focus-visible {
-  color: #ffffff;
-  border-color: rgba(246, 210, 108, 0.7);
-  background: linear-gradient(120deg, rgba(211, 52, 67, 0.85), rgba(166, 33, 48, 0.92));
   text-decoration: none;
   outline: none;
+}
+
+.author-signature__links a.social-link--x:hover,
+.author-signature__links a.social-link--x:focus-visible {
+  color: #11233f;
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.author-signature__links a.social-link--twitch:hover,
+.author-signature__links a.social-link--twitch:focus-visible {
+  color: #ffffff;
+  border-color: #7b3fe0;
+  background: linear-gradient(120deg, #9a5dff, #7a3be5);
+}
+
+.author-signature__links a.social-link--instagram:hover,
+.author-signature__links a.social-link--instagram:focus-visible {
+  color: #ffffff;
+  border-color: #d62976;
+  background: linear-gradient(120deg, #f56040, #d62976);
 }
 
 @media (max-width: 760px) {
