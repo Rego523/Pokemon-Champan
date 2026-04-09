@@ -1,0 +1,83 @@
+<main class="battle-order-page">
+  <section class="battle-order-card battle-order-card--controls">
+    <h1>{{ t('page_battle_order_title') }}</h1>
+    <p>{{ t('page_battle_order_description') }}</p>
+
+    <div class="selector-grid">
+      <div class="selector-field">
+        <label for="battle-order-name-input">{{ t('battle_order_picker_title') }}</label>
+        <input
+          id="battle-order-name-input"
+          [(ngModel)]="searchQuery"
+          [placeholder]="t('battle_order_name_placeholder')"
+          list="battle-order-pokemon-list"
+          (keydown.enter)="addPokemon()"
+        />
+        <datalist id="battle-order-pokemon-list">
+          @for (candidate of availableCandidates(); track candidate.id) {
+            <option [value]="candidate.optionLabel"></option>
+          }
+        </datalist>
+      </div>
+
+      <div class="selector-field selector-field--stat">
+        <label for="battle-order-stat-select">{{ t('battle_order_stat_label') }}</label>
+        <select id="battle-order-stat-select" [(ngModel)]="selectedStat">
+          @for (option of statOptions; track option.key) {
+            <option [value]="option.key">{{ getStatOptionLabel(option.labelKey) }}</option>
+          }
+        </select>
+      </div>
+
+      <button type="button" class="add-button" (click)="addPokemon()">
+        {{ t('battle_order_add_button') }}
+      </button>
+    </div>
+
+    @if (errorKey()) {
+      <p class="feedback-message">{{ getErrorMessage() }}</p>
+    }
+  </section>
+
+  <section class="battle-order-card battle-order-card--result">
+    <h2>{{ t('battle_order_ordered_by') }} {{ selectedStatLabel() }}</h2>
+
+    <div class="ordered-grid">
+      @for (row of orderedRows(); track $index) {
+        <div class="ordered-row">
+          @for (slotData of row; track slotData.rank; let colIndex = $index) {
+            <div class="ordered-slot">
+              @if (slotData.candidate; as slot) {
+                <button type="button" class="remove-button" (click)="removePokemon(slot.id)">
+                  {{ t('battle_order_remove') }}
+                </button>
+                <div class="ordered-icon">
+                  <img
+                    [src]="slot.artUrl"
+                    [attr.data-dex-number]="slot.pokemon.dexNumber"
+                    [alt]="slot.displayName + ' icon'"
+                    loading="lazy"
+                    decoding="async"
+                    (error)="handlePokemonArtError($event)"
+                  />
+                </div>
+                <p class="slot-name">{{ slot.displayName }}</p>
+                <p class="slot-stat">{{ getStatValue(slot) }}</p>
+              } @else {
+                <div class="ordered-icon ordered-icon--empty">
+                  <span>{{ t('battle_order_empty_slot') }}</span>
+                </div>
+              }
+              <p class="slot-rank">{{ slotData.rank }}</p>
+            </div>
+
+            @if (colIndex < rowSize - 1) {
+              <div class="slot-arrow" aria-hidden="true">&#8250;</div>
+            }
+          }
+        </div>
+      }
+    </div>
+  </section>
+</main>
+

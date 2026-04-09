@@ -1,0 +1,27 @@
+<div class="app-shell">
+  <app-header />
+
+  <main class="app-shell__content">
+    <router-outlet />
+  </main>
+
+  <app-legal-footer />
+
+  <aside class="author-signature" aria-label="Autor del sitio">
+    <img src="assets/chimchar_animation.gif" alt="Chimchar animado" class="author-signature__chimchar" />
+
+    <div class="author-signature__content">
+      <p class="author-signature__title">
+        {{ currentLanguage() === 'en' ? 'MADE BY' : 'HECHO POR' }} ADRI&Aacute;N REGO CRIADO
+      </p>
+
+      <div class="author-signature__links">
+        <a href="https://x.com/Rego523" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.twitch.tv/rego523" target="_blank" rel="noopener noreferrer">Twitch</a>
+        <a href="https://www.instagram.com/rego.523/" target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>

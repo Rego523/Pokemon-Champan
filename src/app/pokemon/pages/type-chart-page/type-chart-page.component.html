@@ -1,0 +1,72 @@
+<main class="type-chart-page">
+  <section class="type-chart-header">
+    <h1>{{ t('page_type_chart_title') }}</h1>
+    <p>{{ t('page_type_chart_description') }}</p>
+  </section>
+
+  <section class="type-chart-card">
+    <div class="type-chart-legend" aria-label="Type chart legend">
+      <ul class="legend-list">
+        <li>
+          <span class="multiplier multiplier--super">x2</span>
+          <span>{{ t('type_chart_legend_super') }}</span>
+        </li>
+        <li>
+          <span class="multiplier multiplier--not-very">x1/2</span>
+          <span>{{ t('type_chart_legend_not_very') }}</span>
+        </li>
+        <li>
+          <span class="multiplier multiplier--neutral">x1</span>
+          <span>{{ t('type_chart_legend_neutral') }}</span>
+        </li>
+        <li>
+          <span class="multiplier multiplier--immune">x0</span>
+          <span>{{ t('type_chart_legend_immune') }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="type-chart-scroller">
+      <table class="type-chart-table" aria-label="Pokemon type effectiveness chart">
+        <thead>
+          <tr>
+            <th class="corner-cell">{{ t('type_chart_axis_label') }}</th>
+            @for (defender of typeOrder; track defender) {
+              <th class="axis-cell axis-cell--column">
+                <app-pokemon-type-badge
+                  [type]="defender"
+                  [labelOverride]="getTypeShortLabel(defender)"
+                  [compact]="true"
+                  [attr.title]="getTypeLabel(defender)"
+                />
+              </th>
+            }
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (row of rows(); track row.attacker) {
+            <tr>
+              <th class="axis-cell axis-cell--row">
+                <app-pokemon-type-badge
+                  [type]="row.attacker"
+                  [labelOverride]="getTypeShortLabel(row.attacker)"
+                  [compact]="true"
+                  [attr.title]="getTypeLabel(row.attacker)"
+                />
+              </th>
+
+              @for (cell of row.cells; track cell.defender) {
+                <td>
+                  <span class="multiplier {{ getMultiplierClass(cell.multiplier) }}">
+                    {{ getMultiplierLabel(cell.multiplier) }}
+                  </span>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

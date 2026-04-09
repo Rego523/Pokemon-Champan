@@ -1,0 +1,111 @@
+<main class="battle-game-page">
+  <section class="battle-game-card battle-game-card--header">
+    <h1>{{ t('page_higher_lower_title') }}</h1>
+    <p class="header-description">{{ t('page_higher_lower_description') }}</p>
+
+    <div class="game-controls">
+      <div class="game-controls__mode">
+        <label for="battle-game-mode">{{ t('battle_game_mode_label') }}</label>
+        <select id="battle-game-mode" [value]="selectedMode()" (change)="onModeChange($event)">
+          @for (mode of modeOptions; track mode.key) {
+            <option [value]="mode.key">{{ getModeLabel(mode.key) }}</option>
+          }
+        </select>
+      </div>
+
+      <button type="button" class="start-button" (click)="startGame()">
+        {{ t('battle_game_start_button') }}
+      </button>
+
+      <div class="score-box">
+        <div>
+          <span>{{ t('battle_game_highscore') }}</span>
+          <strong>{{ currentHighScore() }}</strong>
+        </div>
+        <div>
+          <span>{{ t('battle_game_score') }}</span>
+          <strong>{{ currentScore() }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <p class="status-line">{{ getStatusMessage() }}</p>
+  </section>
+
+  <section class="battle-game-card battle-game-card--arena">
+    <div class="arena-header">
+      <span>{{ t('battle_game_current_stat') }}: {{ currentStatLabel() }}</span>
+    </div>
+
+    @if (leftCandidate(); as left) {
+      <div class="arena-grid">
+        <article class="arena-side arena-side--left">
+          <div class="arena-avatar">
+            <img
+              [src]="left.artUrl"
+              [attr.data-dex-number]="left.pokemon.dexNumber"
+              [alt]="left.displayName + ' icon'"
+              loading="lazy"
+              decoding="async"
+              (error)="handlePokemonArtError($event)"
+            />
+          </div>
+          <h2>{{ left.displayName }}</h2>
+          <p class="arena-caption">{{ t('battle_game_has') }}</p>
+          <p class="arena-value">{{ leftStatValue() }}</p>
+        </article>
+
+        <div class="arena-vs">{{ t('battle_game_vs') }}</div>
+
+        @if (rightCandidate(); as right) {
+          <article class="arena-side arena-side--right">
+            <div class="arena-avatar">
+              <img
+                [src]="right.artUrl"
+                [attr.data-dex-number]="right.pokemon.dexNumber"
+                [alt]="right.displayName + ' icon'"
+                loading="lazy"
+                decoding="async"
+                (error)="handlePokemonArtError($event)"
+              />
+            </div>
+            <h2>{{ right.displayName }}</h2>
+            <p class="arena-caption">{{ t('battle_game_has') }}</p>
+
+            @if (gameActive()) {
+              <div class="guess-buttons">
+                <button
+                  type="button"
+                  class="guess-button guess-button--higher"
+                  (click)="guessHigher()"
+                >
+                  {{ t('battle_game_guess_higher') }}
+                </button>
+                <button type="button" class="guess-button guess-button--lower" (click)="guessLower()">
+                  {{ t('battle_game_guess_lower') }}
+                </button>
+              </div>
+            } @else {
+              <p class="arena-value">{{ rightStatValue() }}</p>
+            }
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="arena-empty">{{ t('battle_game_start_hint') }}</p>
+    }
+  </section>
+
+  <section class="battle-game-card battle-game-card--records">
+    <h3>{{ t('battle_game_records_title') }}</h3>
+    <div class="records-grid">
+      @for (entry of highScoreEntries(); track entry.mode) {
+        <article class="record-item">
+          <span>{{ entry.label }}</span>
+          <strong>{{ entry.value }}</strong>
+        </article>
+      }
+    </div>
+  </section>
+</main>
+

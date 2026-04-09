@@ -1,0 +1,71 @@
+<header class="app-header">
+  <div class="app-header__inner">
+    <a
+      class="header-logo"
+      routerLink="/pokemonchampan/pokedex"
+      aria-label="Go to Pokemon Champan home"
+    >
+      <img
+        src="assets/Pokemon_Champan_Logo.png"
+        alt="Pokemon Champan"
+        width="280"
+        height="96"
+      />
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <ul>
+        <li *ngFor="let item of navItems">
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3a9 9 0 0 0-9 9h4a5 5 0 1 1 5 5v4a9 9 0 0 0 0-18zm0 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+              ></path>
+            </svg>
+            <span>{{ t(item.labelKey) }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <div class="language-switcher" role="group" aria-label="Language selector">
+        <button
+          type="button"
+          class="language-button"
+          [class.language-button--active]="currentLanguage() === 'es'"
+          (click)="setLanguage('es')"
+          aria-label="Cambiar idioma a espanol"
+        >
+          <img
+            src="assets/flag_spain_icon.png"
+            alt=""
+            class="language-button__flag-image"
+            aria-hidden="true"
+          />
+          <span>ES</span>
+        </button>
+
+        <button
+          type="button"
+          class="language-button"
+          [class.language-button--active]="currentLanguage() === 'en'"
+          (click)="setLanguage('en')"
+          aria-label="Switch language to english"
+        >
+          <img
+            src="assets/flag_usa_icon.png"
+            alt=""
+            class="language-button__flag-image"
+            aria-hidden="true"
+          />
+          <span>EN</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

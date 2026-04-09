@@ -1,0 +1,251 @@
+.battle-order-page {
+  padding: 1.6rem 2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.battle-order-card {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  border: 1px solid rgba(106, 139, 194, 0.34);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(17, 28, 50, 0.86), rgba(10, 18, 35, 0.92));
+  padding: 1.05rem 1.2rem;
+}
+
+.battle-order-card h1 {
+  margin: 0;
+  color: #f5f8ff;
+  font: 700 1.8rem/1.08 'Orbitron', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.battle-order-card p {
+  margin: 0.55rem 0 0;
+  color: #bdd1f0;
+  font-size: 1rem;
+}
+
+.selector-grid {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(11.2rem, 15rem) auto;
+  align-items: end;
+  gap: 0.65rem;
+}
+
+.selector-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.selector-field label {
+  color: #b7ccf3;
+  font: 700 0.86rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.selector-field input,
+.selector-field select {
+  width: 100%;
+  min-height: 2.4rem;
+  border-radius: 0.72rem;
+  border: 1px solid rgba(141, 175, 233, 0.36);
+  background: rgba(10, 19, 35, 0.8);
+  color: #eaf2ff;
+  font: 600 0.94rem/1 'Rajdhani', sans-serif;
+  padding: 0.45rem 0.64rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.selector-field input:focus,
+.selector-field select:focus {
+  border-color: rgba(245, 209, 108, 0.72);
+  box-shadow: 0 0 0 1px rgba(245, 209, 108, 0.32);
+}
+
+.add-button {
+  min-height: 2.4rem;
+  border: 1px solid rgba(171, 197, 244, 0.32);
+  border-radius: 0.72rem;
+  background: linear-gradient(120deg, rgba(24, 45, 77, 0.92), rgba(14, 31, 57, 0.95));
+  color: #dbe8ff;
+  font: 700 0.92rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.45rem 0.85rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.add-button:hover,
+.add-button:focus-visible {
+  color: #ffffff;
+  border-color: rgba(246, 210, 108, 0.74);
+  background: linear-gradient(120deg, rgba(211, 52, 67, 0.85), rgba(166, 33, 48, 0.92));
+  outline: none;
+}
+
+.feedback-message {
+  margin: 0.7rem 0 0;
+  color: #ffd2d2;
+  font: 700 0.92rem/1.1 'Rajdhani', sans-serif;
+}
+
+.battle-order-card--result h2 {
+  margin: 0;
+  color: #f5f8ff;
+  font: 700 1.36rem/1.08 'Orbitron', sans-serif;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.ordered-grid {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ordered-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.ordered-slot {
+  width: 17.8rem;
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.3rem 0.38rem 0.35rem;
+}
+
+.remove-button {
+  min-height: 2rem;
+  min-width: 7rem;
+  border: 1px solid rgba(171, 197, 244, 0.36);
+  border-radius: 0.68rem;
+  background: rgba(14, 25, 45, 0.78);
+  color: #dbe8ff;
+  font: 700 0.85rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.remove-button:hover,
+.remove-button:focus-visible {
+  color: #ffffff;
+  border-color: rgba(246, 210, 108, 0.72);
+  background: linear-gradient(120deg, rgba(211, 52, 67, 0.85), rgba(166, 33, 48, 0.92));
+  outline: none;
+}
+
+.ordered-icon {
+  margin-top: 0.68rem;
+  width: 9.6rem;
+  height: 9.6rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(143, 173, 229, 0.36);
+  background: radial-gradient(circle at 50% 38%, rgba(30, 53, 90, 0.95), rgba(12, 21, 39, 0.95));
+  display: grid;
+  place-items: center;
+}
+
+.ordered-icon img {
+  width: 7.6rem;
+  height: 7.6rem;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(5, 10, 18, 0.5));
+}
+
+.ordered-icon--empty {
+  color: #9ab1db;
+  font: 700 0.88rem/1.1 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.slot-name {
+  margin: 0.58rem 0 0;
+  color: #edf3ff;
+  font: 700 0.98rem/1.1 'Rajdhani', sans-serif;
+  text-align: center;
+}
+
+.slot-stat {
+  margin: 0.28rem 0 0;
+  color: #ffd98e;
+  font: 800 1.38rem/1 'Orbitron', sans-serif;
+}
+
+.slot-rank {
+  margin: auto 0 0;
+  color: #f5f8ff;
+  font: 800 2.05rem/1 'Orbitron', sans-serif;
+}
+
+.slot-arrow {
+  width: 2rem;
+  display: grid;
+  place-items: center;
+  color: #8fb0e7;
+  font: 700 4rem/1 'Rajdhani', sans-serif;
+  padding-bottom: 2.8rem;
+}
+
+@media (max-width: 1460px) {
+  .ordered-row {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .battle-order-page {
+    padding: 1rem;
+  }
+
+  .battle-order-card h1 {
+    font-size: 1.5rem;
+  }
+
+  .selector-grid {
+    grid-template-columns: 1fr;
+    gap: 0.58rem;
+  }
+
+  .ordered-slot {
+    width: 14.8rem;
+    min-height: 15.8rem;
+  }
+
+  .ordered-icon {
+    width: 8.1rem;
+    height: 8.1rem;
+  }
+
+  .ordered-icon img {
+    width: 6.3rem;
+    height: 6.3rem;
+  }
+
+  .slot-rank {
+    font-size: 1.6rem;
+  }
+
+  .slot-arrow {
+    font-size: 3.1rem;
+  }
+}
+

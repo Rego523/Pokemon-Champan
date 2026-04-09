@@ -1,0 +1,25 @@
+.legal-footer {
+  width: 100%;
+  padding: 0.85rem 1rem 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.legal-footer p {
+  margin: 0;
+  width: min(100%, 1240px);
+  padding: 0.86rem 1.05rem;
+  border-radius: 0.72rem;
+  border: 1px solid rgba(138, 162, 207, 0.26);
+  background: rgba(7, 14, 26, 0.6);
+  color: #a3b8de;
+  text-align: center;
+  font-size: 0.94rem;
+  line-height: 1.42;
+}
+
+@media (max-width: 760px) {
+  .legal-footer p {
+    font-size: 0.86rem;
+  }
+}

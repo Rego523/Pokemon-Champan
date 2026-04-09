@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --pc-bg: #081426;
+  --pc-surface: #0f203c;
+  --pc-red: #e8404a;
+  --pc-blue: #4da0ef;
+  --pc-yellow: #ffd15a;
+  --pc-text: #e7efff;
+  --pc-muted: #a0b6dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--pc-text);
+  background-color: #081426;
+  background:
+    linear-gradient(140deg, rgba(6, 17, 33, 0.9), rgba(10, 24, 48, 0.88) 35%, rgba(8, 20, 38, 0.92) 100%),
+    radial-gradient(circle at 16% 14%, rgba(77, 160, 239, 0.18), transparent 46%),
+    radial-gradient(circle at 82% 0%, rgba(232, 64, 74, 0.12), transparent 42%),
+    url('/assets/fondo_web.png') center / cover fixed no-repeat;
+}

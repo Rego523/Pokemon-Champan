@@ -1,0 +1,137 @@
+.dashboard-page {
+  position: relative;
+  padding: 1.6rem 2rem 1.3rem;
+}
+
+.dashboard-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(62, 99, 163, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 78% 8%, rgba(227, 64, 74, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 56% 86%, rgba(43, 137, 197, 0.16) 0%, transparent 38%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+.dashboard-summary {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.summary-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.summary-title {
+  display: inline-flex;
+  align-items: center;
+}
+
+.summary-title h1 {
+  margin: 0;
+  color: #f5f8ff;
+  font: 700 2rem/1.05 'Orbitron', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.summary-subtitle {
+  margin: 0;
+  color: #bdd1f0;
+  font-size: 1.04rem;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.summary-card {
+  min-width: 11.4rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(146, 176, 224, 0.24);
+  background: rgba(8, 17, 31, 0.58);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.summary-card__icon {
+  width: 2.65rem;
+  height: 2.65rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1) saturate(0) drop-shadow(0 3px 8px rgba(9, 17, 31, 0.45));
+}
+
+.summary-card__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-card__label {
+  margin: 0;
+  color: #8db5fb;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-card__value {
+  margin: 0.2rem 0 0;
+  color: #ffffff;
+  font: 700 1.65rem/1 'Orbitron', sans-serif;
+}
+
+.table-section {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 760px) {
+  .dashboard-page {
+    padding: 1rem;
+  }
+
+  .dashboard-summary {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 0.9rem;
+  }
+
+  .summary-title h1 {
+    font-size: 1.55rem;
+  }
+
+  .summary-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .summary-cards {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .summary-card {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .summary-card__icon {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+}

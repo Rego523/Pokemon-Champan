@@ -1,0 +1,86 @@
+<div class="table-card">
+  @if (sortedPokemons().length === 0) {
+    <p class="empty-state">{{ t('table_empty') }}</p>
+  } @else {
+    <div class="table-scroller">
+      <table class="pokemon-table">
+        <thead>
+          <tr>
+            <th class="th--rank">
+              <span class="rank-header">{{ t('col_rank') }}</span>
+            </th>
+            @for (column of columns; track column.key) {
+              <th
+                [class.th--numeric]="column.isNumeric"
+                [class.th--speed]="column.key === 'speed'"
+                [class.th--art]="column.key === 'art'"
+              >
+                @if (column.sortKey; as sortKey) {
+                  <button
+                    type="button"
+                    class="sort-button"
+                    [class.sort-button--active]="sortDirectionFor(sortKey) !== null"
+                    [class.sort-button--speed]="column.key === 'speed'"
+                    (click)="changeSort(sortKey)"
+                  >
+                    @if (shouldSplitHeader(column.labelKey)) {
+                      <span class="sort-button__label sort-button__label--stacked">
+                        @for (part of getSplitHeaderParts(column.labelKey); track $index) {
+                          <span>{{ part }}</span>
+                        }
+                      </span>
+                    } @else {
+                      <span class="sort-button__label">{{ getHeaderLabel(column.labelKey) }}</span>
+                    }
+                    <span
+                      class="sort-indicator"
+                      [class.sort-indicator--asc]="sortDirectionFor(sortKey) === 'asc'"
+                      [class.sort-indicator--desc]="sortDirectionFor(sortKey) === 'desc'"
+                    ></span>
+                  </button>
+                } @else {
+                  <span class="header-label header-label--static">{{ getHeaderLabel(column.labelKey) }}</span>
+                }
+              </th>
+            }
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (row of rankedRows(); track trackByRow($index, row)) {
+            <tr>
+              <td class="cell cell--rank">{{ row.rank }}</td>
+              <td class="cell cell--dex">#{{ row.pokemon.dexNumber.toString().padStart(4, '0') }}</td>
+              <td class="cell cell--art">
+                <img
+                  class="pokemon-art-icon"
+                  [src]="getPokemonArtUrl(row.pokemon)"
+                  [alt]="row.pokemon.nombre + ' icon'"
+                  [attr.data-dex-number]="row.pokemon.dexNumber"
+                  loading="lazy"
+                  decoding="async"
+                  (error)="handlePokemonArtError($event)"
+                />
+              </td>
+              <td class="cell cell--name">{{ getPokemonDisplayName(row.pokemon) }}</td>
+              <td class="cell cell--type"><app-pokemon-type-badge [type]="row.pokemon.tipo1" /></td>
+              <td class="cell cell--type">
+                @if (row.pokemon.tipo2) {
+                  <app-pokemon-type-badge [type]="row.pokemon.tipo2" />
+                } @else {
+                  <span class="type-empty">-</span>
+                }
+              </td>
+              <td class="cell cell--numeric">{{ row.pokemon.hp }}</td>
+              <td class="cell cell--numeric">{{ row.pokemon.attackPhysical }}</td>
+              <td class="cell cell--numeric">{{ row.pokemon.attackSpecial }}</td>
+              <td class="cell cell--numeric">{{ row.pokemon.defensePhysical }}</td>
+              <td class="cell cell--numeric">{{ row.pokemon.defenseSpecial }}</td>
+              <td class="cell cell--numeric cell--speed">{{ row.pokemon.speed }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

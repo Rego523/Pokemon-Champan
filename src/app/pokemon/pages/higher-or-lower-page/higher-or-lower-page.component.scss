@@ -1,0 +1,317 @@
+.battle-game-page {
+  padding: 1.6rem 2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.battle-game-card {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  border: 1px solid rgba(106, 139, 194, 0.34);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(17, 28, 50, 0.86), rgba(10, 18, 35, 0.92));
+  padding: 1.05rem 1.2rem;
+}
+
+.battle-game-card h1 {
+  margin: 0;
+  color: #f5f8ff;
+  font: 700 1.8rem/1.08 'Orbitron', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.header-description {
+  margin: 0.55rem 0 0;
+  color: #bdd1f0;
+  font-size: 1rem;
+}
+
+.game-controls {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) auto auto;
+  align-items: end;
+  gap: 0.7rem;
+}
+
+.game-controls__mode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.game-controls__mode label {
+  color: #b7ccf3;
+  font: 700 0.86rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.game-controls__mode select {
+  min-height: 2.4rem;
+  border-radius: 0.72rem;
+  border: 1px solid rgba(141, 175, 233, 0.36);
+  background: rgba(10, 19, 35, 0.8);
+  color: #eaf2ff;
+  font: 600 0.92rem/1 'Rajdhani', sans-serif;
+  padding: 0.45rem 0.64rem;
+  outline: none;
+}
+
+.start-button {
+  min-height: 2.4rem;
+  border: 1px solid rgba(246, 210, 108, 0.74);
+  border-radius: 0.72rem;
+  background: linear-gradient(120deg, rgba(211, 52, 67, 0.9), rgba(166, 33, 48, 0.95));
+  color: #ffffff;
+  font: 700 0.92rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.45rem 1rem;
+}
+
+.start-button:hover,
+.start-button:focus-visible {
+  color: #ffffff;
+  border-color: rgba(255, 222, 124, 0.86);
+  background: linear-gradient(120deg, rgba(233, 74, 89, 0.94), rgba(180, 39, 55, 0.98));
+  outline: none;
+}
+
+.score-box {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.score-box > div {
+  min-width: 6.6rem;
+  border: 1px solid rgba(132, 167, 225, 0.48);
+  border-radius: 0.7rem;
+  background: linear-gradient(140deg, rgba(18, 33, 58, 0.9), rgba(10, 21, 40, 0.94));
+  padding: 0.38rem 0.58rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.08rem;
+  box-shadow: 0 0 0 1px rgba(12, 23, 41, 0.45);
+}
+
+.score-box > div:first-child {
+  border-color: rgba(245, 209, 108, 0.74);
+  background: linear-gradient(140deg, rgba(88, 64, 18, 0.9), rgba(35, 27, 11, 0.95));
+}
+
+.score-box > div:last-child {
+  border-color: rgba(122, 194, 255, 0.72);
+  background: linear-gradient(140deg, rgba(20, 61, 95, 0.9), rgba(10, 28, 48, 0.95));
+}
+
+.score-box span {
+  color: #c6dbff;
+  font: 600 0.78rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.score-box strong {
+  color: #f8fbff;
+  font: 800 1.35rem/1 'Orbitron', sans-serif;
+}
+
+.status-line {
+  margin: 0.72rem 0 0;
+  color: #d7e5ff;
+  font: 600 0.92rem/1.2 'Rajdhani', sans-serif;
+}
+
+.arena-header {
+  color: #c7dafc;
+  font: 700 0.9rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.arena-grid {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.arena-side {
+  min-height: 23rem;
+  border: 1px solid rgba(116, 151, 209, 0.28);
+  border-radius: 0.95rem;
+  background: linear-gradient(180deg, rgba(14, 25, 45, 0.8), rgba(9, 17, 31, 0.87));
+  padding: 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arena-avatar {
+  width: 11rem;
+  height: 11rem;
+  border-radius: 999px;
+  border: 1px solid rgba(136, 170, 228, 0.36);
+  background: radial-gradient(circle at 50% 38%, rgba(30, 53, 90, 0.95), rgba(12, 21, 39, 0.95));
+  display: grid;
+  place-items: center;
+}
+
+.arena-avatar img {
+  width: 8.7rem;
+  height: 8.7rem;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(5, 10, 18, 0.5));
+}
+
+.arena-side h2 {
+  margin: 0.95rem 0 0;
+  color: #f5f8ff;
+  font: 700 1.75rem/1.06 'Rajdhani', sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.arena-caption {
+  margin: 0.45rem 0 0;
+  color: #aac0ea;
+  font: 600 1.02rem/1 'Rajdhani', sans-serif;
+}
+
+.arena-value {
+  margin: 0.48rem 0 0;
+  color: #ffffff;
+  font: 800 2.2rem/1 'Orbitron', sans-serif;
+}
+
+.guess-buttons {
+  margin-top: 0.72rem;
+  width: min(100%, 13.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.guess-button {
+  min-height: 2.4rem;
+  border: 0;
+  border-radius: 0.62rem;
+  color: #ffffff;
+  font: 700 0.95rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.guess-button--higher {
+  background: linear-gradient(120deg, #e8394f, #c8293d);
+}
+
+.guess-button--lower {
+  background: linear-gradient(120deg, #4f36d8, #3422a8);
+}
+
+.arena-vs {
+  align-self: center;
+  justify-self: center;
+  color: #f5f8ff;
+  font: 800 2rem/1 'Orbitron', sans-serif;
+}
+
+.arena-empty {
+  margin: 0.85rem 0 0;
+  color: #bcd0f2;
+  font: 600 1rem/1.2 'Rajdhani', sans-serif;
+}
+
+.battle-game-card--records h3 {
+  margin: 0;
+  color: #ffd98e;
+  font: 700 1.05rem/1 'Orbitron', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.records-grid {
+  margin-top: 0.72rem;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.34rem;
+}
+
+.record-item {
+  border: 1px solid rgba(245, 209, 108, 0.42);
+  border-radius: 0.62rem;
+  background: linear-gradient(140deg, rgba(40, 31, 12, 0.58), rgba(15, 18, 28, 0.86));
+  padding: 0.3rem 0.45rem;
+}
+
+.record-item span {
+  display: block;
+  color: #ffd98e;
+  font: 700 0.68rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.record-item strong {
+  display: block;
+  margin-top: 0.12rem;
+  color: #ffd98e;
+  font: 800 1rem/1 'Orbitron', sans-serif;
+}
+
+@media (max-width: 920px) {
+  .battle-game-page {
+    padding: 1rem;
+  }
+
+  .battle-game-card h1 {
+    font-size: 1.45rem;
+  }
+
+  .game-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .score-box {
+    justify-content: flex-start;
+  }
+
+  .arena-grid {
+    grid-template-columns: 1fr;
+    gap: 0.62rem;
+  }
+
+  .arena-vs {
+    font-size: 1.5rem;
+  }
+
+  .arena-side {
+    min-height: 18rem;
+  }
+
+  .arena-avatar {
+    width: 8.8rem;
+    height: 8.8rem;
+  }
+
+  .arena-avatar img {
+    width: 6.7rem;
+    height: 6.7rem;
+  }
+
+  .arena-side h2 {
+    font-size: 1.35rem;
+  }
+
+  .records-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

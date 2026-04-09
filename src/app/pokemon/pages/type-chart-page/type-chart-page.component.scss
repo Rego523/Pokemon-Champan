@@ -1,0 +1,203 @@
+.type-chart-page {
+  padding: 1.6rem 2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.type-chart-header {
+  width: min(100%, 1680px);
+  margin-inline: auto;
+  border: 1px solid rgba(108, 140, 195, 0.36);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(17, 28, 50, 0.84), rgba(11, 19, 35, 0.9));
+  padding: 1.1rem 1.3rem;
+}
+
+.type-chart-header h1 {
+  margin: 0;
+  color: #f5f8ff;
+  font: 700 1.8rem/1.08 'Orbitron', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.type-chart-header p {
+  margin: 0.55rem 0 0;
+  color: #bdd1f0;
+  font-size: 1rem;
+}
+
+.type-chart-card {
+  width: min(100%, 1680px);
+  margin-inline: auto;
+  border: 1px solid rgba(98, 132, 186, 0.48);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(17, 28, 50, 0.86), rgba(10, 18, 35, 0.92));
+  padding: 0.95rem;
+}
+
+.type-chart-legend {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.legend-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 5.0rem;
+}
+
+.legend-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+  color: #bfcef0;
+  font: 600 0.84rem/1 'Rajdhani', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.type-chart-scroller {
+  overflow-x: clip;
+  overflow-y: visible;
+  border: 1px solid rgba(115, 145, 195, 0.3);
+  border-radius: 0.85rem;
+}
+
+.type-chart-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.type-chart-table th,
+.type-chart-table td {
+  min-width: 0;
+  height: 2.7rem;
+  padding: 0.18rem;
+  text-align: center;
+  background: rgba(15, 26, 47, 0.92);
+  border-right: 1px solid rgba(106, 139, 194, 0.28);
+  border-bottom: 1px solid rgba(106, 139, 194, 0.28);
+}
+
+.type-chart-table tr > *:first-child {
+  border-left: 1px solid rgba(106, 139, 194, 0.28);
+}
+
+.type-chart-table thead tr:first-child > * {
+  border-top: 1px solid rgba(106, 139, 194, 0.28);
+}
+
+.type-chart-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(19, 33, 58, 0.98), rgba(14, 24, 42, 0.99));
+}
+
+.corner-cell {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 8%;
+  color: #d9e8ff;
+  font: 700 0.86rem/1.1 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(24, 42, 72, 0.99), rgba(16, 29, 51, 1));
+}
+
+.axis-cell--column {
+  width: 5.1%;
+}
+
+.axis-cell--row {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  width: 8%;
+  background: linear-gradient(180deg, rgba(21, 37, 64, 0.98), rgba(15, 27, 48, 0.99));
+}
+
+.axis-cell app-pokemon-type-badge {
+  display: block;
+  width: 100%;
+}
+
+.multiplier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: 999px;
+  font: 700 0.74rem/1 'Orbitron', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.multiplier--super {
+  color: #f6ffef;
+  background: linear-gradient(140deg, #6fbe43, #4fa52e);
+  border: 1px solid rgba(198, 237, 176, 0.55);
+}
+
+.multiplier--not-very {
+  color: #fff5de;
+  background: linear-gradient(140deg, #e3a43b, #bf7f1d);
+  border: 1px solid rgba(250, 220, 164, 0.52);
+}
+
+.multiplier--neutral {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  color: #8ea8d4;
+  font: 700 0.85rem/1 'Orbitron', sans-serif;
+}
+
+.multiplier--immune {
+  color: #fff0f0;
+  background: linear-gradient(145deg, #b53b3b, #8d2222);
+  border: 1px solid rgba(255, 177, 177, 0.55);
+}
+
+@media (max-width: 760px) {
+  .type-chart-page {
+    padding: 1rem;
+  }
+
+  .type-chart-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .legend-list li {
+    font-size: 0.78rem;
+  }
+
+  .legend-list {
+    gap: 0.7rem 1.2rem;
+  }
+
+  .type-chart-table {
+    table-layout: fixed;
+  }
+
+  .type-chart-table th,
+  .type-chart-table td {
+    height: 2.45rem;
+  }
+
+  .corner-cell,
+  .axis-cell--row {
+    width: 9.2%;
+  }
+}

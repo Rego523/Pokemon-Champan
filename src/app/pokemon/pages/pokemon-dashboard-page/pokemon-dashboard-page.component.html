@@ -1,0 +1,23 @@
+<main class="dashboard-page">
+  <section class="dashboard-summary">
+    <div class="summary-intro">
+      <div class="summary-title">
+        <h1>{{ t('summary_title') }}</h1>
+      </div>
+      <p class="summary-subtitle">{{ t('summary_subtitle') }}</p>
+    </div>
+    <div class="summary-cards">
+      <article class="summary-card">
+        <img src="assets/pokedex_icon.png" alt="Icono Pokedex" class="summary-card__icon" />
+        <div class="summary-card__content">
+          <p class="summary-card__label">{{ t('summary_listed_pokemon') }}</p>
+          <p class="summary-card__value">{{ totalPokemon() }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <app-pokemon-table [pokemons]="pokemons()" />
+  </section>
+</main>
